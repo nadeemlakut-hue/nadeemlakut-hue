@@ -52,15 +52,15 @@
   /* ---------- Message match: ?pkg=honeymoon|snow|group or ad keyword ---------- */
   var PKGS = {
     honeymoon: {
-      line1: "Your Kashmir honeymoon,", from: 31198, to: 24959, label: "Romantic Kashmir Honeymoon (5D/4N) – ₹24,959",
+      line1: "Kashmir honeymoon packages,", from: 31198, to: 24959, label: "Romantic Kashmir Honeymoon (5D/4N) – ₹24,959",
       sub: "Shikara rides at sunset, a night on a Dal Lake houseboat, snow at Gulmarg and the meadows of Pahalgam — with hotels, breakfast & dinner and a private cab, planned by a local Kashmiri team."
     },
     snow: {
-      line1: "Kashmir in the snow,", from: 15499, to: 12499, label: "Kashmir Snow Magic (5D/4N) – ₹12,499",
+      line1: "Kashmir snow packages,", from: 15499, to: 12499, label: "Kashmir Snow Magic (5D/4N) – ₹12,499",
       sub: "Snowfields of Gulmarg and Sonmarg, a cosy Dal Lake houseboat and Pahalgam's frozen valleys — with hotels, breakfast & dinner, a private cab and a shikara ride."
     },
     group: {
-      line1: "Kashmir family holiday,", from: 19499, to: 14499, label: "Best of Kashmir (6D/5N) – ₹14,499",
+      line1: "Family Kashmir tour packages,", from: 19499, to: 14499, label: "Best of Kashmir (6D/5N) – ₹14,499",
       sub: "Six days of Srinagar, Gulmarg, Sonmarg, Pahalgam and Doodhpathri for the whole family — hotels, houseboat, breakfast & dinner and a private cab included."
     }
   };
@@ -78,6 +78,8 @@
     priceEl.textContent = "₹" + P.to.toLocaleString("en-IN");
     var heroPkg = $("#hero-form [name=package]");
     if (heroPkg) heroPkg.value = P.label;
+    var heroPax = $("#hero-form [name=travellers]");
+    if (heroPax && pkgKey === "group") heroPax.value = "5-8";
     var card = $('.pk[data-pkg="' + pkgKey + '"]');
     if (card) { card.parentNode.prepend(card); card.classList.add("is-featured"); }
   }
