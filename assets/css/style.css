@@ -513,3 +513,16 @@ body.modal-open { overflow: hidden; }
   /* Phones: the phone's own font for body text (no 130 KB font download); headings keep Playfair. */
   :root { --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 }
+
+/* Trip types (honeymoon / couples / family) */
+.trips { background: var(--cream); }
+.trips__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.trip { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.trip > svg { width: 2.2em; height: 2.2em; color: var(--saffron); }
+.trip h3 { font-family: var(--serif); font-size: 1.3rem; }
+.trip p { color: var(--muted); font-size: .95rem; flex: 1; }
+.trip .btn { align-self: flex-start; }
+.trips__trust { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-size: .93rem; }
+.trips__trust li { display: flex; align-items: center; gap: .5em; }
+.trips__trust svg { width: 1.3em; height: 1.3em; color: var(--leaf); flex: none; }
+@media (max-width: 860px) { .trips__grid { grid-template-columns: 1fr; } }
