@@ -40,13 +40,19 @@
       // visitor's first touch, scroll, key press or mouse move, or 4 seconds after the page has loaded,
       // whichever comes first. Commands above wait in the queue, so the ad click (gclid) is still recorded
       // long before anyone can fill in the form.
-      ["pointerdown", "touchstart", "scroll", "keydown", "mousemove"].forEach(function (e) {
+      // Phones and tablets: only a real touch, key press or scroll loads it. A "mousemove" also fires by itself when a
+      // page opens in a headless browser (Google's own speed test), which loaded the tag during the test and counted
+      // ~1.4 s of blocking against the page; a real phone never sends one.
+      var coarse = matchMedia("(pointer: coarse)").matches;
+      (coarse ? ["pointerdown", "touchstart", "keydown"] : ["pointerdown", "touchstart", "keydown", "mousemove"]).forEach(function (e) {
         addEventListener(e, addTag, { once: true, passive: true });
       });
+      var onScroll = function () { if (scrollY > 0) { removeEventListener("scroll", onScroll); addTag(); } };
+      addEventListener("scroll", onScroll, { passive: true });
       // Phones: no timer. Anyone who fills the form touches the screen first, so the click is still recorded,
       // and the phone's main thread stays free while the page settles (Google's speed test counted 1.8 s of blocking).
       var later = function () { setTimeout(addTag, 4000); };
-      if (!matchMedia("(pointer: coarse)").matches) {
+      if (!coarse) {
         if (document.readyState === "complete") later(); else addEventListener("load", later);
       }
     } else {
