@@ -69,6 +69,8 @@
   var hint = (q.get("pkg") || q.get("utm_term") || attr.utm_term || q.get("utm_campaign") || attr.utm_campaign || "").toLowerCase();
   var pkgKey = /honey|couple|romantic/.test(hint) ? "honeymoon" : /snow|winter|gulmarg|ski/.test(hint) ? "snow" : /family|group|best/.test(hint) ? "group" : "";
   var priceEl = $(".price-tick");
+  // Pages made for one audience (e.g. /family/) carry their own headline and form options.
+  if (document.body.hasAttribute("data-page")) pkgKey = "";
   if (pkgKey) {
     var P = PKGS[pkgKey];
     $("[data-hero-line1]").textContent = P.line1;
@@ -217,6 +219,7 @@
       var phone = cleanPhone(f.phone.value);
       if (name.length < 2) return showErr("Please enter your name.", f.name);
       if (!phone) return showErr("Please enter a valid mobile number (10 digits, or with country code).", f.phone);
+      if (!f.travellers.value) return showErr("Please choose how many people are travelling.", f.travellers);
 
       var lead = {
         name: name.slice(0, 80),
@@ -235,11 +238,11 @@
       ss.set("lk_lead", JSON.stringify({ name: lead.name, phone: lead.phone, month: lead.month, travellers: lead.travellers, package: lead.package }));
 
       // Bots fill the hidden field: pretend success, send nothing, count nothing.
-      if (f.company && f.company.value) { location.href = "thank-you.html"; return; }
+      if (f.company && f.company.value) { location.href = "/thank-you.html"; return; }
 
       form.classList.add("is-sending");
       $("button[type=submit] span", form).textContent = "Sending…";
-      var go = function (saved) { ss.set("lk_saved", saved ? "1" : "0"); location.href = "thank-you.html"; };
+      var go = function (saved) { ss.set("lk_saved", saved ? "1" : "0"); location.href = "/thank-you.html"; };
       if (!C.sheetUrl) return go(false);
 
       // Save the enquiry (Google Sheet + email to Cratio). Only a confirmed save counts as a Google Ads lead;
