@@ -526,3 +526,7 @@ body.modal-open { overflow: hidden; }
 .trips__trust li { display: flex; align-items: center; gap: .5em; }
 .trips__trust svg { width: 1.3em; height: 1.3em; color: var(--leaf); flex: none; }
 @media (max-width: 860px) { .trips__grid { grid-template-columns: 1fr; } }
+
+/* Family & group page (/family/): one package card, centred */
+.pk-grid--one { grid-template-columns: minmax(0, 440px); justify-content: center; }
+@media (min-width: 761px) { [data-page="family"] .hero__title { font-size: clamp(2.3rem, 4.6vw, 3.9rem); } }
